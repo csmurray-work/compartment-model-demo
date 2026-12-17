@@ -25,3 +25,7 @@ The model writes 97 time points to `trajectory.csv`. Only the optional figure re
 The column vector of amounts obeys **dx/dt = A x**. For a transfer from compartment j to i, add the rate to A[i,j] and subtract it from A[j,j]. Subtract each elimination rate from its diagonal entry. SciPy computes the matrix exponential at each sampling time. The tests check conservation without elimination, exponential decay, monotone total loss and invalid rates.
 
 This AI-assisted educational example uses synthetic rate constants and arbitrary units. It illustrates a method from my pharmacokinetic modeling interests. It contains no patient measurements or fitted drug parameters. Converting amounts to concentrations would require compartment volumes.
+
+## Research context
+
+The [Parkinson’s disease thesis](https://github.com/csmurray-work/parkinsons-thesis) explains how compartmental transport relates to cellular modeling. This example isolates transfer and elimination with illustrative parameters. See the thesis repository for a separate check on simulation timestamps.
