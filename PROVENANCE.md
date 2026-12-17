@@ -2,7 +2,7 @@
 
 | Material | Provenance | Status |
 | --- | --- | --- |
-| Research context | Christopher Murray’s graduate study of Parkinson’s disease and compartmental transport; [thesis context](https://github.com/csmurray-work/parkinsons-thesis), [historical academic repository](https://github.com/csmurray16/metabolicpd-Toph) | Context links only; neither is permission to copy historical code, figures, or datasets |
+| Research context | My graduate study of Parkinson’s disease and compartmental transport; [thesis context](https://github.com/csmurray-work/parkinsons-thesis), [historical academic repository](https://github.com/csmurray16/metabolicpd-Toph) | Context links only; neither is permission to copy historical code, figures, or datasets |
 | `model.py`, `test_model.py`, `sampling.py`, `check.R`, `plot.py` | Standalone AI-assisted educational code with illustrative, arbitrary rate constants and nominal starting amounts | Synthetic verification only; not thesis parameters or a patient dataset |
 | `trajectory.csv`, `trajectory.png` | Local outputs when diagnostics are run | Not repository evidence; both ignored on the default branch |
 
