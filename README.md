@@ -1,6 +1,8 @@
-# Compartmental pharmacokinetics in Parkinson's disease
+# Parkinson’s Disease Pharmacokinetics — A Four-Compartment Model in Python
 
-This project grew out of my master's research on how processes at different biological scales might be connected in Parkinson's disease. I wanted to understand how a treatment could move between the blood, brain, cerebrospinal fluid (CSF), and peripheral tissues—and how changes in transport might affect what reaches the brain.
+[Python model](reconstructed_pk.py) · [Original scripts](original/) · [Project index](https://github.com/csmurray-work/Projects)
+
+**How much of a drug reaches the brain when transport rates change?** For my master’s research on Parkinson’s disease, I modeled how a drug moves between blood, brain, cerebrospinal fluid (CSF) and peripheral tissues.
 
 I started with a four-compartment model and worked through the transfer rates, elimination terms, and drug input. I've kept my original 2023 Python scripts in [`original/`](original/) alongside a more structured [reconstruction](reconstructed_pk.py). The reconstruction makes it easier to run simulations and check the underlying mathematics without losing the earlier work.
 
