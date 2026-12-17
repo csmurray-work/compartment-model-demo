@@ -41,7 +41,7 @@ Tissue C peaks last even as the total declines. Peak times refer to the sampled 
 
 The column vector of amounts obeys **dx/dt = A x**. For a transfer from compartment j to i, add the rate to A[i,j] and subtract it from A[j,j]. Subtract each elimination rate from its diagonal entry. SciPy computes the matrix exponential at each sampling time. The tests check conservation without elimination, exponential decay, monotone total loss and invalid rates.
 
-This educational example uses synthetic rate constants and arbitrary units. It illustrates a method from my pharmacokinetic modeling interests. It contains no patient measurements or fitted drug parameters. Converting amounts to concentrations would require compartment volumes.
+This educational example uses synthetic rate constants and arbitrary units. It illustrates compartmental pharmacokinetic modeling. It contains no patient measurements or fitted drug parameters. Converting amounts to concentrations would require compartment volumes.
 
 ## Research context
 
