@@ -20,6 +20,19 @@ python plot.py
 
 The model writes 97 time points to `trajectory.csv`. Only the optional figure requires Matplotlib.
 
+## Check the output with R
+
+After running `python model.py`, run `Rscript check.R` in the same directory. The [base R script](check.R) checks the time grid, nonnegative amounts, initial total and monotone loss. It estimates the area under each amount curve using trapezoids.
+
+| Compartment | Sampled peak time | Area (amount × time) |
+|---|---:|---:|
+| Central | 0 | 2.4712 |
+| Tissue A | 2.5 | 5.0751 |
+| Tissue B | 4 | 4.6570 |
+| Tissue C | 7 | 2.9764 |
+
+Tissue C peaks last even as the total declines. Peak times refer to the sampled grid. The script checks the exported trajectory produced by Python and does not refit the model.
+
 ## Method
 
 The column vector of amounts obeys **dx/dt = A x**. For a transfer from compartment j to i, add the rate to A[i,j] and subtract it from A[j,j]. Subtract each elimination rate from its diagonal entry. SciPy computes the matrix exponential at each sampling time. The tests check conservation without elimination, exponential decay, monotone total loss and invalid rates.
