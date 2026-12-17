@@ -1,0 +1,17 @@
+condition,parameter,thesis,status
+physiological,a12,1,match
+physiological,a13,0.0001,different
+physiological,a21,0.8,match
+physiological,a23,0.05,match
+physiological,a31,0.001,different
+physiological,a32,0.0002,match
+physiological,a34,0.5,different
+physiological,a43,0.5,different
+high_rate,a12,1,match
+high_rate,a13,0.0005,different
+high_rate,a21,0.8,match
+high_rate,a23,0.08,match
+high_rate,a31,0.005,match
+high_rate,a32,0.001,match
+high_rate,a34,0.75,different
+high_rate,a43,0.75,different
