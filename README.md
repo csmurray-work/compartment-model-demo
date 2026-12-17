@@ -6,6 +6,10 @@ How can the amount in a peripheral compartment rise while the total amount falls
 
 The simulated system retains about **39.3%** of its starting amount at time 24. The dashed line tracks the sum across compartments. Transfers redistribute material, while elimination decreases that sum.
 
+## [How much does the sampling schedule matter?](SAMPLING.md)
+
+Moving seven observations earlier reduced central area error from 42.45% to 4.95% in this simulation.
+
 ## Reproduce the simulation
 
 Tested with Python 3.12. In a virtual environment, run
