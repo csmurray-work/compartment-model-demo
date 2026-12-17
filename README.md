@@ -1,24 +1,27 @@
-# Four-compartment transport | Research context and software verification
+# Four-compartment transport | Checking an amount model
 
-I explored compartmental pharmacokinetic modeling in my Rutgers graduate research on Parkinson’s disease. I use this separate, AI-assisted example to explain transfer and elimination in a generic system. It is not the thesis model, a reconstruction of measured concentrations, or fitted pharmacokinetics. See [research context](https://github.com/csmurray-work/parkinsons-thesis) and the [source manifest](PROVENANCE.md).
+I use this project to explore a question from my graduate work in pharmacokinetic modeling. How can the amount in a tissue rise while the total amount in the system falls?
 
-## Comparing the two model structures
+A single input starts in the central compartment. Three peripheral compartments exchange material with it. Each transfer subtracts from one compartment and adds to another, so those terms cancel when I sum the equations. Elimination can still reduce the total.
 
-The [historical model](https://github.com/csmurray16/metabolicpd-Toph/blob/2b4a52f8ff0e4427ca9e811cc23eb9b2fbc3ba11/compartmentalized_pb_pk_model.py) includes direct brain–CSF exchange and an input into blood over time. This example connects three peripheral compartments to one central compartment and starts with a single bolus. I use it to check conservation and elimination independently. Matching the number of compartments does not make the trajectories interchangeable.
+## How I check the calculation
 
-I reviewed the original plot legends, units and sampling grid in a separate [source audit](https://github.com/csmurray-work/pk-model-audit).
+- **Mass balance.** I set elimination to zero and check that the total stays constant.
+- **Numerical agreement.** I compare the matrix exponential solution of `dx/dt = A x` with an independent solver at uneven times.
+- **Sampling.** I hold the simulated trajectory fixed and change which observations enter the area calculation. [Sampling notes](SAMPLING.md)
+- **Independent review.** I use [base R](check.R) to check the exported time grid, nonnegative amounts and total loss, then summarize sampled peaks and areas.
 
-## What I verify in the example
+## Reproduce the checks
 
-The implementation evaluates a linear amount model, `dx/dt = A x`, after an initial bolus. A transfer from compartment j to i adds a rate to matrix entry A[i,j] and subtracts it from A[j,j]; elimination reduces the diagonal. I check that the transfers cancel when I sum the amounts. An independent numerical solver provides a check of the matrix-exponential implementation at uneven sample times. This verifies the illustrative solver, not the historical thesis topology or parameters.
-
-## Run the checks
-
-In a Python virtual environment:
+In a Python virtual environment, run
 
 ```sh
 python -m pip install -r requirements.txt
 python -m unittest discover -v
+python model.py
+python sampling.py
 ```
 
-For developer diagnostics, `python model.py` writes a local synthetic CSV. The optional `Rscript check.R` checks that export and requires R. [Sampling checks](SAMPLING.md) explain how to inspect the synthetic diagnostic without putting generated trajectories, estimates, or pictures alongside the research description.
+If R is installed, run `Rscript check.R` after generating the local CSV.
+
+I use illustrative rates and amounts here. A concentration calculation would also require compartment volumes. The [thesis companion](https://github.com/csmurray-work/parkinsons-thesis) explains the anatomical model and the [source notes](PROVENANCE.md) describe the scope of this exercise.
