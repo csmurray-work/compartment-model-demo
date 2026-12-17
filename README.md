@@ -1,6 +1,6 @@
 # Four-compartment transport | Research context and software verification
 
-Christopher Murray explored compartmental pharmacokinetic modeling in his Rutgers graduate research on Parkinson’s disease. This separate, AI-assisted educational implementation illustrates transfer and elimination in a generic system. It is not the thesis model, a reconstruction of measured concentrations, or fitted pharmacokinetics. See [research context](https://github.com/csmurray-work/parkinsons-thesis) and the [source manifest](PROVENANCE.md).
+I explored compartmental pharmacokinetic modeling in my Rutgers graduate research on Parkinson’s disease. I use this separate, AI-assisted example to explain transfer and elimination in a generic system. It is not the thesis model, a reconstruction of measured concentrations, or fitted pharmacokinetics. See [research context](https://github.com/csmurray-work/parkinsons-thesis) and the [source manifest](PROVENANCE.md).
 
 ## What the software checks
 
