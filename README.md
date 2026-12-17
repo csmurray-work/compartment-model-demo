@@ -23,6 +23,6 @@ The thesis describes an initial value of 1 in blood and 0 in the other compartme
 
 Equation 3.2 in my annotated manuscript includes D in the blood and PT equations. The implementation I reviewed adds D to blood only. The rate table also omits numerical excretion rates. I leave those terms unresolved and report only the transfer matrix. I have not regenerated Figure 3.9.
 
-[Parameter comparison](https://github.com/csmurray-work/pk-model-audit) · [Thesis overview](https://github.com/csmurray-work/parkinsons-thesis)
+[Parameter comparison](https://github.com/csmurray-work/pk-model-audit)
 
 Source — Christopher Murray, *Integrative Modeling of Macroscopic and Microscopic Pathophysiology in Parkinson’s Disease*, Rutgers University–Camden, 2024. Annotated manuscript, pp. 20 and 28–30. ProQuest 31241976.
