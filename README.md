@@ -1,28 +1,31 @@
-# Four-compartment transport | Thesis Tables 3.1 and 3.2
+# Compartmental pharmacokinetics in Parkinson's disease
 
-I use the transfer rates printed in my thesis to construct the internal transfer matrix for brain, cerebrospinal fluid (CSF), blood and peripheral tissues (PT). Both columns in [rates.csv](rates.csv) preserve the decimal values in Table 3.1.
+This project grew out of my master's research on how processes at different biological scales might be connected in Parkinson's disease. I wanted to understand how a treatment could move between the blood, brain, cerebrospinal fluid (CSF), and peripheral tissues—and how changes in transport might affect what reaches the brain.
 
-| Parameter | Direction | Physiological | High rate |
-|---|---|---:|---:|
-| a12 | Brain → CSF | 1 | 1 |
-| a13 | Brain → Blood | 0.0001 | 0.0005 |
-| a21 | CSF → Brain | 0.8 | 0.8 |
-| a23 | CSF → Blood | 0.05 | 0.08 |
-| a31 | Blood → Brain | 0.001 | 0.005 |
-| a32 | Blood → CSF | 0.0002 | 0.001 |
-| a34 | Blood → PT | 0.5 | 0.75 |
-| a43 | PT → Blood | 0.5 | 0.75 |
+I started with a four-compartment model and worked through the transfer rates, elimination terms, and drug input. I've kept my original 2023 Python scripts in [`original/`](original/) alongside a more structured [reconstruction](reconstructed_pk.py). The reconstruction makes it easier to run simulations and check the underlying mathematics without losing the earlier work.
 
-## Reproduce the matrix
+## Exploring the model
 
-Run `python model.py` with Python 3.10+ or `Rscript check.R` with base R. The column is the origin and the row is the destination. Each transfer appears once as a loss and once as a gain. The columns therefore sum to zero before excretion and external inputs.
+The four compartments exchange drug through directed pathways. The model uses two sets of illustrative transfer rates, which I called *physiological* and *high rate* in my working scripts. These are model assumptions, not fitted measurements from patients.
 
-## What I can verify
+To run the reconstruction:
 
-The thesis describes an initial value of 1 in blood and 0 in the other compartments. The rates are model assumptions. I do not interpret them as fitted participant data.
+```bash
+python -m pip install numpy scipy pytest
+python reconstructed_pk.py
+pytest -q
+```
 
-Equation 3.2 in my annotated manuscript includes D in the blood and PT equations. The implementation I reviewed adds D to blood only. The rate table also omits numerical excretion rates. I leave those terms unresolved and report only the transfer matrix. I have not regenerated Figure 3.9.
+The [reconstruction notes](RECONSTRUCTION.md) explain what changed from the archival implementation, while [`validation/`](validation/) contains the earlier comparison between my thesis table and working parameter vectors.
 
-[Parameter comparison](https://github.com/csmurray-work/pk-model-audit)
+## What I'm still working through
 
-Source — Christopher Murray, *Integrative Modeling of Macroscopic and Microscopic Pathophysiology in Parkinson’s Disease*, Rutgers University–Camden, 2024. Annotated manuscript, pp. 20 and 28–30. ProQuest 31241976.
+The original scripts and the thesis do not agree on every parameter. I also found a plot-label reversal in the earlier coupling script, and the scripts refer to concentrations even though the state equations track amounts. I would rather leave those questions visible than make the results appear more certain than they are.
+
+The next goal is to connect the simulated brain exposure to the lower-level biochemical model. That connection still needs defensible coupling equations and compatible units; the current repository is a working PK reconstruction, not a completed multiscale simulation.
+
+## Research background and collaboration
+
+I developed this compartmental work as part of my thesis, *Integrative Modeling of Macroscopic and Microscopic Pathophysiology in Parkinson's Disease* (Rutgers University–Camden, 2024; ProQuest 31241976). My broader Parkinson's research involved collaboration with [Chris Denaro](https://github.com/chrisDev-2B), including work on protein interactions and biochemical network modeling. The related `metabolicpd` package credits Logan Reed; I preserve that attribution rather than presenting shared software as entirely my own.
+
+For the bigger research picture, see my [thesis repository](https://github.com/csmurray-work/parkinsons-thesis) and [protein-network work](https://github.com/csmurray-work/PD-WPPINA).
